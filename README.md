@@ -44,13 +44,11 @@ Mantenha o computador ligado e o terminal aberto para receber atualizações aut
 
 ## Instalação
 
-Use Windows com Python 3. O projeto foi testado com Python 3.14.7. Na pasta do projeto, execute estes comandos no PowerShell.
+Use Windows com [Python 3.11 ou mais recente da série 3](https://www.python.org/downloads/windows/). O projeto foi testado com Python 3.14.7.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\iniciar.bat
-```
+Com internet na primeira execução, dê dois cliques em `painel.bat` ou `iniciar.bat`. Ambos chamam `preparar.bat`, que cria a pasta `.venv` se necessário e instala as dependências de `requirements.txt` só nesse ambiente.
+
+Nas próximas execuções, os pacotes compatíveis são reutilizados. Se faltar algum, o instalador tenta baixá-lo novamente. Com as dependências já instaladas, `iniciar.bat --salvos` funciona offline.
 
 ## Sessão local
 

@@ -22,3 +22,4 @@
 - O índice consultas_por_conta foi confirmado com EXPLAIN QUERY PLAN em banco temporário.
 - Nove testes de regressão passaram. Conferidos também sintaxe Python e JavaScript, SQLite em leitura, CLI offline, navegação, filtros, recuperação de HTTP 503 e downloads. Autenticação online simulada.
 
+- Instalação automática — painel.bat e iniciar.bat chamam preparar.bat. Em cópia temporária, testados criação da .venv, instalação, inicialização sem índice de pacotes, consulta offline e reinstalação de requests.
