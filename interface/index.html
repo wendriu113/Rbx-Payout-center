@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Visão geral · Roblox Payout Counter</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="tema.css" />
+  <link rel="stylesheet" href="painel.css" />
+  <link rel="stylesheet" href="dados.css" />
+  <body>
+    <aside id="rail">
+      <div id="sidebar">
+        <div class="logo" title="Roblox Payout Counter">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+            <path d="M1 17l8-5v15l-8 5zM12 10l8-5v19l-8 5zM23 5l8-5v20l-8 5z" />
+          </svg>
+          <div>Roblox<br />Payout Counter</div>
+          <button id="close" class="icon" aria-label="Fechar menu" data-icon="x"></button>
+        </div>
+        <nav aria-label="Navegação principal">
+          <a href="#inicio" data-icon="layout-dashboard">Visão geral</a>
+          <a href="#pagamentos" data-icon="wallet">Pagamentos</a>
+          <a href="#historico" data-icon="history">Histórico</a>
+          <a href="#contas" data-icon="users">Contas Roblox</a>
+          <a href="#configuracoes" data-icon="settings">Configurações</a>
+        </nav>
+        <div class="local">
+          <span data-icon="blocks"></span>
+          <div>
+            Modo local
+            <p>SQLite · Neste PC</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <dialog id="drawer" aria-label="Menu principal"></dialog>
+    <div id="workspace">
+      <header>
+        <button
+          class="icon"
+          id="toggle"
+          aria-label="Alternar menu"
+          aria-controls="sidebar"
+          aria-expanded="true"
+          title="Alternar menu"
+          data-icon="panel-left"
+        ></button>
+        <h1 tabindex="-1">Visão geral</h1>
+        <span class="status">Carregando</span>
+        <button id="refresh" title="Atualizar" aria-label="Atualizar" data-icon="refresh-cw">
+          <span id="refreshLabel">Atualizar</span>
+        </button>
+        <details>
+          <summary aria-label="Alternar conta">
+            <span id="selected">Conta Roblox</span><span data-icon="chevron-down"></span>
+          </summary>
+          <div class="popover">
+            <input id="quick" type="search" aria-label="Buscar conta" placeholder="Nome, apelido ou ID" />
+            <div id="choices"></div>
+            <a href="#contas" data-icon="users">Gerenciar contas</a>
+          </div>
+        </details>
+      </header>
+      <!-- Cada rota exibe apenas uma das seções abaixo. -->
+      <main>
+        <div id="error" role="alert" hidden></div>
+        <div id="warning" hidden>
+          <span data-icon="triangle-alert"></span>Histórico incompleto. Os valores são parciais e incluem
+          apenas os pagamentos salvos.
+        </div>
+        <div id="loading" aria-label="Carregando" role="status"></div>
+        <div id="empty" hidden>
+          <h2>Conecte uma conta Roblox</h2>
+          <p>Seus pagamentos ficarão disponíveis aqui após a primeira consulta.</p>
+          <a class="action" href="#contas" data-icon="users">Ver contas Roblox</a>
+        </div>
+        <div id="inicio" hidden>
+          <div id="metrics"></div>
+          <div class="tools">
+            <div id="times"></div>
+            <div class="actions">
+              <button class="secondary" data-icon="file-down" id="pdf" title="Baixar resumo por grupo">
+                PDF
+              </button>
+              <button
+                class="secondary"
+                data-icon="download"
+                id="csv"
+                title="Baixar atualizações por horário e grupo"
+              >
+                CSV
+              </button>
+            </div>
+          </div>
+          <article class="sheet">
+            <div class="tools">
+              <h2>Grupos <span id="count"></span></h2>
+              <label class="find"
+                ><span data-icon="search"></span
+                ><input aria-label="Buscar grupo" type="search" placeholder="Buscar grupo ou ID" id="search"
+              /></label>
+            </div>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr id="cols"></tr>
+                </thead>
+                <tbody id="groups"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+        <div id="pagamentos" hidden>
+          <form id="filters">
+            <label>Grupo<select id="group"></select></label>
+            <label
+              >Status<select id="status">
+                <option value="">Todos</option>
+                <option value="0">Recebidos</option>
+                <option value="1">Pendentes</option>
+              </select></label
+            >
+            <label>De<input type="date" id="from" /></label><label>Até<input type="date" id="until" /></label>
+            <label>Mínimo<input type="number" min="0" id="min" placeholder="0" /></label
+            ><label>Máximo<input type="number" min="0" id="max" placeholder="Sem limite" /></label>
+            <button type="reset" class="secondary">Limpar</button>
+          </form>
+          <div id="subtotal"></div>
+          <article class="sheet">
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data e hora</th>
+                    <th>Grupo</th>
+                    <th>Descrição</th>
+                    <th>Robux</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="payments"></tbody>
+              </table>
+            </div>
+            <div class="pager"></div>
+          </article>
+        </div>
+        <div id="historico" hidden>
+          <p>Verificações em horário local · Valores em Robux</p>
+          <article class="sheet">
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data e hora</th>
+                    <th>Grupo</th>
+                    <th>Novos</th>
+                    <th>Recebidos</th>
+                    <th>Pendentes</th>
+                    <th>Liberados</th>
+                    <th>Reabertos</th>
+                  </tr>
+                </thead>
+                <tbody id="history"></tbody>
+              </table>
+            </div>
+            <div class="pager"></div>
+          </article>
+        </div>
+        <div id="contas" hidden>
+          <div class="tools">
+            <label class="find"
+              ><span data-icon="search"></span
+              ><input
+                id="profilesQuery"
+                type="search"
+                placeholder="Nome, apelido ou ID"
+                aria-label="Buscar perfis"
+            /></label>
+            <button id="order" class="secondary" title="Inverter ordem">A–Z</button>
+            <button id="add" data-icon="plus">Adicionar conta</button>
+          </div>
+          <div id="profiles"></div>
+        </div>
+        <div id="configuracoes" hidden>
+          <h2>Perfis do Roblox</h2>
+          <article class="accounts">
+            <span class="symbol" data-icon="users"></span>
+            <div>
+              <strong id="profileCount"></strong>
+              <p>Os históricos são separados pelo ID da conta.</p>
+            </div>
+            <a href="#contas" class="secondary">Gerenciar</a>
+          </article>
+          <section>
+            <h2>Monitoramento</h2>
+            <article>
+              <div class="row">
+                <span data-icon="refresh-cw"></span>
+                <div>
+                  <strong>Novos pagamentos</strong>
+                  <p>Busca até 100 pagamentos por página.</p>
+                </div>
+                <b>5 min</b>
+              </div>
+              <div class="row">
+                <span data-icon="clock-3"></span>
+                <div>
+                  <strong>Revisão de pendências</strong>
+                  <p>Confere liberações e pagamentos reabertos.</p>
+                </div>
+                <b>30 min</b>
+              </div>
+            </article>
+          </section>
+          <footer>
+            <span data-icon="info"></span>Mantenha o terminal do painel aberto para monitorar as contas
+            conectadas.
+          </footer>
+        </div>
+      </main>
+    </div>
+    <!-- Os perfis usam o mesmo diálogo para conexão, edição e remoção. -->
+    <dialog id="modal" aria-labelledby="heading">
+      <form id="accountForm" autocomplete="off">
+        <h2 id="heading"></h2>
+        <p id="instructions"></p>
+        <div id="preview"></div>
+        <div id="sessionBox" hidden>
+          <label for="sessionValue">Cookie .ROBLOSECURITY</label>
+          <div class="secretField">
+            <input
+              id="sessionValue"
+              type="password"
+              autocomplete="off"
+              maxlength="8192"
+              spellcheck="false"
+              autocapitalize="off"
+              placeholder="Cole a sessão da sua conta"
+              aria-describedby="sessionHint"
+            />
+            <button
+              type="button"
+              class="icon"
+              id="reveal"
+              data-icon="eye"
+              aria-label="Mostrar valor"
+              aria-pressed="false"
+            ></button>
+          </div>
+          <p id="sessionHint">
+            Use apenas neste computador. Não salve no gerenciador de senhas nem compartilhe a tela.
+          </p>
+        </div>
+        <label id="nickname">Apelido (opcional)<input id="alias" maxlength="40" autocomplete="off" /></label>
+        <p id="feedback" role="alert"></p>
+        <div class="actions">
+          <button type="button" id="cancel" class="secondary">Cancelar</button
+          ><button id="save">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" hidden role="status"></div>
+    <script src="assets/lucide.js"></script>
+    <script src="painel.js"></script>
+    <script src="dados.js"></script>
+    <script src="contas.js"></script>
+  </body>
+</html>
