@@ -18,19 +18,18 @@ nav a[aria-current]{color:#bcc2ff;background:#5865f223}
 .local span{color:#909aff}
 .local p{margin:0;font-size:12px}
 #workspace{margin-left:var(--width)}
-header{padding:16px 3%;justify-content:flex-start;gap:12px;letter-spacing:0;background:var(--bg)}
-header svg{color:inherit}
-h1{font-size:20px;letter-spacing:-.6px;outline:none!important}
+header{position:relative;z-index:2;padding:16px 3%;gap:12px}
+h1{white-space:nowrap;font-size:20px;letter-spacing:-.6px;outline:none!important}
 .icon{width:40px;flex:none;background:transparent;padding:10px;margin:0;justify-content:center}
 .icon:disabled{color:var(--muted);opacity:.6}
 #close{display:none}
 .status{margin-left:auto;font-size:13px;font-weight:400;color:var(--muted);gap:8px}
 .status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
 details{position:relative}
-summary{background:var(--card);border:1px solid var(--line);padding:10px 12px;color:var(--text);list-style:none}
+summary{background:var(--card);border:1px solid var(--line);padding:6px 12px;gap:8px;color:var(--text);list-style:none}
 summary::-webkit-details-marker{display:none}
 summary span:last-child svg{width:16px}
-.popover{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);padding:12px;border:1px solid var(--line);border-radius:12px;display:block;width:260px;font-size:14px;font-weight:400;z-index:2}
+.popover{position:absolute;right:0;top:calc(100% + 8px);background:var(--card);padding:12px;border:1px solid var(--line);border-radius:12px;display:block;width:min(300px,92vw);font-size:14px;font-weight:400;z-index:2}
 .popover p{margin:8px 12px}
 .popover a{color:#adb5ff}
 #empty{background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center;padding:64px 20px}
@@ -49,19 +48,13 @@ footer{justify-content:center}
  #rail{display:none}
  #workspace{margin:0}
  #close{display:flex;margin-left:auto}
- header{flex-wrap:wrap;gap:4px;padding:12px}
- details{margin-left:auto}
- .status{margin-left:0}
+ header{padding:12px}
 }
 @media(max-width:600px){
- h1{font-size:17px}
- .status{order:4;width:100%;padding-left:12px}
- header .icon:disabled{margin-left:auto}
- details{margin:0}
- summary{font-size:0;gap:4px;padding:8px}
+ .status{padding-left:12px}
+ summary{font-size:0}
  #empty{padding:40px 16px}
 }
 @media(prefers-reduced-motion:no-preference){
  #rail,#workspace{transition:width .18s,margin-left .18s}
 }
-

@@ -1,10 +1,8 @@
 /* Indicadores, tabelas, filtros e perfis. */
 main{width:min(1160px,94%);margin:28px auto 60px}
 #workspace{min-width:0}
-header{position:relative;z-index:2}
-header h1{white-space:nowrap}
 button,a,summary{touch-action:manipulation}
-button{cursor:pointer;width:auto;margin:0}
+button{cursor:pointer}
 button:disabled{opacity:.6}
 input,select{font:inherit;color:var(--text);background:var(--input);padding:10px 12px;border-radius:8px;border:1px solid var(--line);min-width:0;max-width:100%}
 input::placeholder{color:var(--muted)}
@@ -14,9 +12,7 @@ label{color:var(--muted);display:grid;gap:6px;font-size:13px;min-width:0}
 #selected,.profile,#preview,.name,.cash,.actions,.tools,.pager,#subtotal,#warning,.find,#metrics article div{display:flex;align-items:center;gap:10px}
 #selected span:not(.portrait),#choices button span:not(.portrait){white-space:nowrap;max-width:145px;overflow:hidden;text-overflow:ellipsis;display:block}
 .portrait,.fallback{display:grid;place-items:center;flex:none;background:#30345b;color:#cdd2ff;border-radius:50%;font-size:12px;font-weight:600;width:32px;height:32px}
-summary{padding:6px 12px;gap:8px}
 summary .portrait{width:28px;height:28px}
-.popover{width:min(300px,92vw)}
 .popover input{width:100%}
 #choices{max-height:40vh;overflow:auto;margin:8px 0}
 #choices button{background:transparent;font-weight:500;padding:8px;gap:10px;width:100%}
@@ -107,7 +103,6 @@ td.none{text-align:center!important;padding:42px;color:var(--muted)}
  #metrics strong{font-size:22px}
  .sheet .tools{padding:12px}
  .find,.find input{width:100%}
- .find{display:flex}
  .tools{margin:16px 0}
  #times{font-size:12px}
  #filters{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -120,10 +115,6 @@ td.none{text-align:center!important;padding:42px;color:var(--muted)}
  .actions button,#save{padding:10px;font-size:13px}
  #warning{font-size:12px}
  summary{padding:5px}
- .status{width:100%;order:4;margin-left:12px}
- header{flex-wrap:wrap}
- details{margin-left:0}
- #refresh{margin-left:auto}
  header h1{font-size:16px}
  .pager{padding:12px}
 }
@@ -133,9 +124,6 @@ td.none{text-align:center!important;padding:42px;color:var(--muted)}
  #modal{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-
-
 /* Em telas estreitas, cada linha exibe seus próprios rótulos. */
 @media(max-width:720px),(min-width:801px) and (max-width:990px){
  .sheet table,.sheet tbody{display:block}
@@ -167,8 +155,6 @@ td.none{text-align:center!important;padding:42px;color:var(--muted)}
  #history td:nth-child(6):before{content:"Liberados"}
  #history td:nth-child(7):before{content:"Reabertos"}
 }
-
-
 #refresh{font-size:13px;gap:8px;padding:11px 14px}
 #refresh svg{width:17px;height:17px}
 @media(max-width:1100px){
@@ -178,17 +164,14 @@ td.none{text-align:center!important;padding:42px;color:var(--muted)}
  details{margin:0}
 }
 @media(max-width:620px){
- #refresh{order:5;margin-left:auto;padding:9px 10px}
+ #refresh{order:5;padding:9px 10px}
  .status{width:auto}
  details{margin-left:auto}
  header h1{flex:1}
  header:before{content:"";width:100%;order:3}
 }
-
-
 .secretField{display:flex;align-items:center;gap:8px;margin-top:8px}
 .secretField input{width:100%}
 #sessionHint{font-size:12px;margin:8px 0 0}
 #reveal{background:var(--input)}
 #reveal[aria-pressed=true]{color:#bdc2ff}
-

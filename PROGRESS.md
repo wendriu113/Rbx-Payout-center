@@ -23,3 +23,4 @@
 - Nove testes de regressão passaram. Conferidos também sintaxe Python e JavaScript, SQLite em leitura, CLI offline, navegação, filtros, recuperação de HTTP 503 e downloads. Autenticação online simulada.
 
 - Instalação automática — painel.bat e iniciar.bat chamam preparar.bat. Em cópia temporária, testados criação da .venv, instalação, inicialização sem índice de pacotes, consulta offline e reinstalação de requests.
+- Limpeza final — 21 ícones sem uso e estilos redundantes removidos. Atalhos testados offline sem Playwright e sem gerar cache na raiz. Nove testes passaram. O teste visual usou Playwright antes de removê-lo da .venv.

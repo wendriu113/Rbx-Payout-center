@@ -9,13 +9,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 var(--font);font-variant-numeric:tabular-nums}
 header,header div,.row,.accounts,button,span,footer{display:flex;align-items:center;gap:calc(2 * var(--space))}
-header{padding:16px 5%;border-bottom:1px solid var(--line);background:var(--sidebar);justify-content:space-between;font-size:18px;font-weight:700;letter-spacing:-.6px}
-header svg{color:#7983ff;flex:none}
+header{border-bottom:1px solid var(--line);font-size:18px;font-weight:700}
 small,b{font-size:13px;letter-spacing:0;font-weight:500;white-space:nowrap;padding:4px 12px;border-radius:8px;background:var(--input)}
 small{color:#bdc2ff;background:#5865f21c}
-main{width:min(760px,90%);margin:clamp(32px,7vh,80px) auto}
 h1,h2,p{margin:0}
-h1{font-size:34px;letter-spacing:-1.4px}
 p,footer,.row span{color:var(--muted)}
 p{margin-top:4px}
 section{margin-top:36px}
@@ -25,7 +22,7 @@ article{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .row+.row{border-top:1px solid var(--line)}
 .symbol{background:#5865f21f;color:#9da6ff;border-radius:12px;padding:16px}
 strong{font-size:15px;font-weight:600}
-button,b{margin-left:auto}
+b{margin-left:auto}
 button{border:0;background:var(--brand);color:white;font:600 14px var(--font);padding:12px 16px;border-radius:8px;gap:8px;transition:background .18s;white-space:nowrap}
 button:disabled{cursor:not-allowed}
 button:enabled:hover{background:var(--hover)}
@@ -35,7 +32,7 @@ footer svg{width:16px}
 @media(max-width:620px){
  header{font-size:15px}header div{gap:8px}small{font-size:11px;padding:4px 8px}
  .accounts{flex-wrap:wrap}.accounts div{flex:1}
- button{width:100%;justify-content:center}
+ button{justify-content:center}
  article{padding-inline:16px}.row{gap:12px;align-items:flex-start}
- h1{font-size:28px}p{font-size:13px}
+ p{font-size:13px}
 }
